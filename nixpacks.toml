@@ -1,4 +1,3 @@
-# Coolify deployment configuration using Nixpacks
 [variables]
 NIXPACKS_NODE_VERSION = "20"
 NPM_CONFIG_PRODUCTION = "false"
@@ -18,5 +17,5 @@ cmds = [
   "cp -r dist/public/* dist/server/public/"
 ]
 
-[start]
+[phases.start]
 cmd = "node startup-migration.js && npm start"
