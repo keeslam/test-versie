@@ -6,9 +6,7 @@ NPM_CONFIG_PRODUCTION = "false"
 nixPkgs = ["nodejs_20", "postgresql"]
 
 [phases.install]
-cmds = [
-  "npm ci"
-]
+cmds = ["npm ci"]
 
 [phases.build]
 cmds = [
@@ -18,4 +16,5 @@ cmds = [
 ]
 
 [phases.start]
+# Zorg dat je migratie hier staat, maar check of het proces daarna doorloopt
 cmd = "node startup-migration.js && npm start"
